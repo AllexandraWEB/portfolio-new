@@ -1,0 +1,115 @@
+{
+ "frames": [
+  {
+   "filename": "chomp_idle_idle_00",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 25
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 5,
+    "y": 7,
+    "w": 22,
+    "h": 25
+   },
+   "sourceSize": {
+    "w": 32,
+    "h": 32
+   },
+   "duration": 83
+  },
+  {
+   "filename": "chomp_idle_idle_01",
+   "frame": {
+    "x": 24,
+    "y": 0,
+    "w": 22,
+    "h": 24
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 5,
+    "y": 8,
+    "w": 22,
+    "h": 24
+   },
+   "sourceSize": {
+    "w": 32,
+    "h": 32
+   },
+   "duration": 83
+  },
+  {
+   "filename": "chomp_idle_idle_02",
+   "frame": {
+    "x": 0,
+    "y": 27,
+    "w": 22,
+    "h": 23
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 5,
+    "y": 9,
+    "w": 22,
+    "h": 23
+   },
+   "sourceSize": {
+    "w": 32,
+    "h": 32
+   },
+   "duration": 83
+  },
+  {
+   "filename": "chomp_idle_idle_03",
+   "frame": {
+    "x": 24,
+    "y": 27,
+    "w": 22,
+    "h": 24
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 5,
+    "y": 8,
+    "w": 22,
+    "h": 24
+   },
+   "sourceSize": {
+    "w": 32,
+    "h": 32
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "https://gameshipkit.com/tools/sprite-sheet-animator/",
+  "version": "1.0",
+  "image": "chomp_idle_sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 48,
+   "h": 53
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "idle",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "pivot": {
+   "x": 0.5,
+   "y": 1
+  }
+ }
+}
