@@ -1,40 +1,34 @@
+import localFont from 'next/font/local'
 import Container from '@/src/components/(layout)/container'
-import AnimatedCTA from '../animated-button'
+import Tamagotchi from './tamagotchi'
 
-const HeroSection = () => {
+const boldonse = localFont({
+    src: '../../../../../public/fonts/Boldonse-Regular.ttf',
+    display: 'swap',
+})
+
+export default function HeroSection() {
     return (
-        <Container>
-            <div className="min-h-screen flex flex-col">
-                <div className="mt-10">
-                    <div className="flex flex-col items-start justify-center 2xl:gap-12">
-                        <div className="flex gap-2 items-center justify-center mt-5">
-                            <h2 className="display-sm-regular-tracking">Aleksandra</h2></div>
-                        <h2 className="display-sm-regular-no-tracking font-sloop">
-                            <span className="text-red-700">T</span>simentarova
-                        </h2>
-                    </div>
+        <section
+            className="relative h-svh min-h-[640px] overflow-hidden bg-[#e7e7e7] text-black max-[600px]:min-h-[720px]"
+            aria-labelledby="hero-heading"
+        >
+            <Container outer="absolute top-[16%] left-0 max-[600px]:top-[7%]" className="grid md:grid-4">
+                <div className="col-span-1 text-[clamp(11px,1.05vw,16px)] leading-[1.35] font-medium tracking-[-0.035em] max-[600px]:text-xs">
+                    <h2 className="mb-[1.5em] text-inherit max-[600px]:mb-[1em]">Front-end Developer</h2>
+                    <p>Hello - I&apos;m Aleksandra, a developer with passion for clean code, minimalistic design, yet emotionally rich experiences.</p>
                 </div>
+            </Container>
 
-                <div className="mt-auto pb-26 grid grid-cols-1 lg:grid-cols-4">
-                    <div className="flex flex-col gap-4">
-                        <h3 className="uppercase text-sm-regular">
-                            Front-end Engineer
-                        </h3>
-
-                        <p className="uppercase text-sm-regular">
-                            Hello - I'm Aleksandra, a developer with passion for clean code, minimalistic design, yet emotionally rich experiences.
-                        </p>
-                    </div>
-
-                    <div></div>
-
-                    <div className="mt-4 lg:mt-0">
-                        <AnimatedCTA text="See my work" />
-                    </div>
-                </div>
+            <div
+                className="absolute top-[13%] left-1/2 isolate aspect-940/1020 w-[clamp(190px,23vw,390px)] -translate-x-1/2 max-[600px]:top-[35%] max-[600px]:w-[52vw] max-[600px]:max-w-[260px]"
+            >
+                <Tamagotchi />
             </div>
-        </Container>
+
+            <div className="pointer-events-none absolute bottom-[14%] w-full max-[600px]:bottom-[17%]">
+                <h1 id="hero-heading" className={`${boldonse.className} m-0 text-center text-[17.84vw] leading-[0.85] font-normal tracking-[-0.035em] whitespace-nowrap`}>Alexandra</h1>
+            </div>
+        </section>
     )
 }
-
-export default HeroSection
