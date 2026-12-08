@@ -13,9 +13,9 @@ export default function HeroSection() {
             className="relative h-svh min-h-[640px] overflow-hidden bg-[#e7e7e7] text-black max-[600px]:min-h-[720px]"
             aria-labelledby="hero-heading"
         >
-            <Container outer="absolute top-[16%] left-0 max-[600px]:top-[7%]">
-                <div className="ml-[4.5%] w-[clamp(180px,17vw,260px)] text-[clamp(11px,1.05vw,16px)] leading-[1.35] font-medium tracking-[-0.035em] max-[600px]:ml-0 max-[600px]:w-[min(65%,250px)] max-[600px]:text-xs">
-                    <h2 className="mb-[1.5em] text-inherit max-[600px]:mb-[1em]">Front-end Engineer</h2>
+            <Container outer="absolute top-[16%] left-0 max-[600px]:top-[7%]" className="grid md:grid-4">
+                <div className="col-span-1 text-[clamp(11px,1.05vw,16px)] leading-[1.35] font-medium tracking-[-0.035em] max-[600px]:text-xs">
+                    <h2 className="mb-[1.5em] text-inherit max-[600px]:mb-[1em]">Front-end Developer</h2>
                     <p>Hello - I&apos;m Aleksandra, a developer with passion for clean code, minimalistic design, yet emotionally rich experiences.</p>
                 </div>
             </Container>
