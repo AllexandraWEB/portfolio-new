@@ -1,6 +1,6 @@
 import localFont from 'next/font/local'
 import Container from '@/src/components/(layout)/container'
-import Tamagotchi from './tamagotchi'
+import Tamagotchi from '../tamagotchi/tamagotchi'
 
 const boldonse = localFont({
     src: '../../../../../public/fonts/Boldonse-Regular.ttf',
@@ -10,7 +10,7 @@ const boldonse = localFont({
 export default function HeroSection() {
     return (
         <section
-            className="relative h-svh min-h-[640px] overflow-hidden bg-[#e7e7e7] text-black max-[600px]:min-h-[720px]"
+            className="relative h-svh min-h-160 overflow-hidden bg-[#e7e7e7] text-black max-[600px]:min-h-180"
             aria-labelledby="hero-heading"
         >
             <Container outer="absolute top-[16%] left-0 max-[600px]:top-[7%]" className="grid md:grid-4">
