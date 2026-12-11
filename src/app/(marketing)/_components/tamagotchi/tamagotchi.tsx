@@ -10,6 +10,7 @@ import {
     useSyncExternalStore,
 } from 'react'
 import { Button } from '@/src/components/ui/button'
+import chimAtlas from '../../../../../public/assets/tamagotchi/tama/chim/chim_sheet.json'
 import { initialState, tamaReducer } from './tamagotchi-state'
 import { useTamagotchiSound } from './use-tamagotchi-sound'
 
@@ -52,7 +53,7 @@ function ButtonArtwork({
     return (
         <span
             data-pressed={pressed}
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-full transition-[transform,filter] duration-100 group-active:translate-y-[7%] group-active:scale-90 group-active:brightness-75 data-[pressed=true]:translate-y-[7%] data-[pressed=true]:scale-90 data-[pressed=true]:brightness-75 motion-reduce:transition-none"
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-full transition-[transform,filter] duration-100 group-active:translate-y-[2%] group-active:scale-[0.97] group-active:brightness-75 data-[pressed=true]:translate-y-[2%] data-[pressed=true]:scale-[0.97] data-[pressed=true]:brightness-75 motion-reduce:transition-none"
         >
             <Image
                 src={`/assets/tamagotchi/buttons/button-${position}.png`}
@@ -90,7 +91,11 @@ function Stat({ label, value }: { label: string; value: number }) {
     )
 }
 
-export default function Tamagotchi() {
+export default function Tamagotchi({
+    alternateCharacter = false,
+}: {
+    alternateCharacter?: boolean
+}) {
     const playSound = useTamagotchiSound()
     const [state, dispatch] = useReducer(tamaReducer, initialState)
     const [frame, setFrame] = useState(0)
@@ -103,6 +108,10 @@ export default function Tamagotchi() {
     const screenId = useId()
     const moving = state.phase === 'approaching'
     const facingLeft = state.target < state.x
+    const chimFrame =
+        chimAtlas.frames[
+            reducedMotion || state.asleep ? 0 : frame % chimAtlas.frames.length
+        ]
     const x = moving ? state.target + (facingLeft ? 13 : -13) : state.x
 
     useEffect(() => {
@@ -120,11 +129,16 @@ export default function Tamagotchi() {
     useEffect(() => {
         if (reducedMotion || state.asleep) return
         const timer = window.setInterval(
-            () => setFrame((value) => (value + 1) % 4),
+            () =>
+                setFrame(
+                    (value) =>
+                        (value + 1) %
+                        (alternateCharacter ? chimAtlas.frames.length : 4),
+                ),
             83,
         )
         return () => window.clearInterval(timer)
-    }, [reducedMotion, state.asleep])
+    }, [reducedMotion, state.asleep, alternateCharacter])
 
     useEffect(() => {
         if (!state.asleep) return
@@ -147,7 +161,7 @@ export default function Tamagotchi() {
     }
 
     const controlClass =
-        'group absolute z-20 h-[6.8%] w-[10.2%] -translate-x-1/2 -translate-y-1/2 rounded-full border-0 bg-transparent p-0 hover:bg-transparent focus-visible:border-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-100 active:translate-y-[-50%]'
+        'group absolute z-20 h-[6.8%] w-[10.2%] -translate-x-1/2 -translate-y-1/2 rounded-full border-0 bg-transparent p-0 hover:bg-transparent focus-visible:border-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 focus-visible:ring-2 focus-visible:ring-white disabled:opacity-100 active:not-aria-[haspopup]:-translate-y-1/2'
 
     return (
         <div
@@ -163,7 +177,7 @@ export default function Tamagotchi() {
                 className="absolute top-[50.52%] left-[29.84%] h-[22.6%] w-[40.39%] overflow-hidden rounded-[8%] bg-[#b0d977] [container-type:inline-size]"
             >
                 <div
-                    className={`absolute inset-0 bg-[url('/assets/tamagotchi/background/background-green-forest.jpg')] bg-size-[160%_160%] bg-bottom bg-no-repeat [image-rendering:pixelated] ${state.asleep ? 'brightness-50' : ''}`}
+                    className={`absolute inset-0 ${alternateCharacter ? "bg-[url('/assets/tamagotchi/background/background-theme-1.png')]" : "bg-[url('/assets/tamagotchi/background/background-green-forest.jpg')]"} bg-size-[160%_160%] bg-bottom bg-no-repeat [image-rendering:pixelated] ${state.asleep ? 'brightness-50' : ''}`}
                 />
                 {state.asleep && (
                     <div className="absolute inset-0 bg-blue-900/50 mix-blend-multiply" />
@@ -190,12 +204,30 @@ export default function Tamagotchi() {
                     <div
                         className={`h-full w-full origin-bottom ${state.phase === 'eating' && !reducedMotion ? 'translate-y-[8%] scale-y-85' : ''}`}
                     >
-                        <div
-                            className={`h-full w-full bg-[url('/assets/tamagotchi/tama/chomp/chomp_idle.png')] bg-size-[400%_300%] bg-no-repeat [image-rendering:pixelated] ${moving && facingLeft ? '-scale-x-100' : ''}`}
-                            style={{
-                                backgroundPosition: `${((reducedMotion || state.asleep ? 0 : frame) * 100) / 3}% ${moving ? 50 : 0}%`,
-                            }}
-                        />
+                        {alternateCharacter ? (
+                            <div
+                                className={`relative h-full w-full ${moving && facingLeft ? '-scale-x-100' : ''}`}
+                            >
+                                <span
+                                    className="absolute block bg-[url('/assets/tamagotchi/tama/chim/chim_sheet.png')] bg-no-repeat [image-rendering:pixelated]"
+                                    style={{
+                                        left: `${(chimFrame.spriteSourceSize.x / 32) * 100}%`,
+                                        top: `${(chimFrame.spriteSourceSize.y / 32) * 100}%`,
+                                        width: `${(chimFrame.frame.w / 32) * 100}%`,
+                                        height: `${(chimFrame.frame.h / 32) * 100}%`,
+                                        backgroundSize: `${(chimAtlas.meta.size.w / chimFrame.frame.w) * 100}% ${(chimAtlas.meta.size.h / chimFrame.frame.h) * 100}%`,
+                                        backgroundPosition: `${(chimFrame.frame.x / (chimAtlas.meta.size.w - chimFrame.frame.w)) * 100}% ${(chimFrame.frame.y / (chimAtlas.meta.size.h - chimFrame.frame.h)) * 100}%`,
+                                    }}
+                                />
+                            </div>
+                        ) : (
+                            <div
+                                className={`h-full w-full bg-[url('/assets/tamagotchi/tama/chomp/chomp_idle.png')] bg-size-[400%_300%] bg-no-repeat [image-rendering:pixelated] ${moving && facingLeft ? '-scale-x-100' : ''}`}
+                                style={{
+                                    backgroundPosition: `${((reducedMotion || state.asleep ? 0 : frame % 4) * 100) / 3}% ${moving ? 50 : 0}%`,
+                                }}
+                            />
+                        )}
                     </div>
                     {state.asleep && (
                         <span
